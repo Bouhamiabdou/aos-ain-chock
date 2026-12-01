@@ -225,8 +225,9 @@ html[lang="ar"] h2{line-height:1.34;letter-spacing:0;max-width:24ch}
 .said li:last-child::after{display:none}
 .answer{border-inline-start:2px solid var(--accent);padding-inline-start:22px;margin-top:8px}
 
-/* ---------- les quatre fils ---------- */
-.fils{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:52px}
+/* ---------- les cinq fils ---------- */
+.fils{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:52px}
+@media (max-width:1180px){.fils{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:1000px){.fils{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:600px){.fils{grid-template-columns:1fr}}
 .fil{position:relative;display:flex;flex-direction:column;padding:26px 24px 24px;border-radius:16px;overflow:hidden;
@@ -245,6 +246,46 @@ html[lang="ar"] .fil .who{font-family:var(--body);letter-spacing:0;font-size:13.
 .fil:hover::after{opacity:1}
 .js .fil-pulse{animation:pulse 7s var(--ease-soft) -2s infinite}
 @keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}
+/* la photo de chaque fil, en tete de carte, au ton sepia de la page */
+.fil .photo{margin:-26px -24px 22px;aspect-ratio:4/3;overflow:hidden;border-bottom:1px solid var(--line)}
+.fil .photo img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.9);transition:transform 1.2s var(--ease)}
+.fil:hover .photo img{transform:scale(1.04)}
+.stag.in>*:nth-child(5){transition-delay:.36s}
+.stag.in>*:nth-child(6){transition-delay:.45s}
+.stag.in>*:nth-child(7){transition-delay:.54s}
+.stag.done>*{transition-delay:0s!important}
+
+/* ---------- le bureau, fil par fil ---------- */
+.bureau{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-top:52px}
+.membre{display:flex;flex-direction:column;border-radius:16px;overflow:hidden;border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(20,31,56,.86),rgba(15,25,48,.62))}
+.membre .photo{aspect-ratio:3/4;max-height:300px;overflow:hidden;border-bottom:1px solid var(--line)}
+.membre .photo img{width:100%;height:100%;object-fit:cover;display:block}
+.membre .txt{padding:22px 22px 24px;display:flex;flex-direction:column;gap:10px}
+.membre h3{font-size:20px}
+html[lang="ar"] .membre h3{line-height:1.4}
+.membre .tags{font-family:var(--mono);font-size:12px;color:var(--brass);letter-spacing:.04em}
+html[lang="ar"] .membre .tags{font-family:var(--body);letter-spacing:0;font-size:13.5px}
+.membre p{color:var(--text-secondary);font-size:15px}
+
+/* ---------- nos engagements ---------- */
+.valeurs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px}
+@media (max-width:840px){.valeurs{grid-template-columns:1fr}}
+.valeur{padding:30px 26px;border-radius:16px;background:rgba(15,25,48,.55);border:1px solid var(--line)}
+.valeur img{width:96px;height:72px;object-fit:contain;display:block;margin-bottom:18px}
+.valeur h3{font-size:20px;margin-bottom:10px}
+.valeur p{color:var(--text-secondary);font-size:15.5px}
+.principes{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 34px;margin-top:40px;padding:0}
+@media (max-width:840px){.principes{grid-template-columns:1fr}}
+.principes li{list-style:none;border-inline-start:2px solid var(--brass);padding-inline-start:18px}
+.principes h3{font-size:18px;margin-bottom:6px}
+.principes p{color:var(--text-secondary);font-size:15px}
+
+/* ---------- credits des photos ---------- */
+.credits{margin-top:18px;font-size:12.5px;color:var(--text-secondary)}
+.credits summary{cursor:pointer}
+.credits ul{margin:10px 0 0;padding-inline-start:18px}
+.credits a{color:var(--text-secondary)}
 
 /* ---------- comment ça marche ---------- */
 .etapes{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px;counter-reset:e}
@@ -404,6 +445,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
   <div class="nav-links">
     <a href="#services" data-ar="الخدمات">Les services</a>
     <a href="#etapes" data-ar="كيف يتم ذلك">Comment faire</a>
+    <a href="#bureau" data-ar="المكتب">Le bureau</a>
     <a href="#questions" data-ar="أسئلة">Questions</a>
   </div>
   <div class="lang" role="group" aria-label="Langue du site">
@@ -478,13 +520,14 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
   <section id="services">
     <div class="wrap">
       <div class="rise">
-        <p class="eyebrow" data-ar="أربعة خيوط">Quatre fils</p>
-        <h2 data-ar="أربع خدمات، وكل واحدة مفتوحة لكل منخرط.">Quatre services, et chacun est ouvert à tout adhérent.</h2>
+        <p class="eyebrow" data-ar="خمسة خيوط">Cinq fils</p>
+        <h2 data-ar="خمس خدمات، وكل واحدة مفتوحة لكل منخرط.">Cinq services, et chacun est ouvert à tout adhérent.</h2>
         <p class="lede" data-ar="لا ترتيب أفضلية ولا قائمة انتظار خفية. الشروط مكتوبة أدناه، والملف الكامل يمر.">Aucun ordre de priorité caché, aucune liste d'attente secrète. Les conditions sont écrites ci-dessous, et un dossier complet passe.</p>
       </div>
 
       <div class="fils stag">
         <article class="fil">
+          <div class="photo"><img src="assets/photos/sante.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="Jarre d’apothicaire en céramique ornée de motifs floraux, en tons sépia." data-ar-alt="جرة عطار من الخزف مزينة بزخارف نباتية، بألوان بنية دافئة."></div>
           <svg viewBox="0 0 32 32" aria-hidden="true"><path class="fil-pulse" d="M16 27C16 27 4 20 4 12.5A6.5 6.5 0 0 1 16 9a6.5 6.5 0 0 1 12 3.5C28 20 16 27 16 27z" fill="none" stroke="#2FB98A" stroke-width="1.6"/></svg>
           <h3 data-ar="الصحة">Santé</h3>
           <p data-ar="مرافقة ملفات التعويض، والاتفاقيات مع العيادات والمختبرات، ومساعدة استثنائية عند المرض الطويل.">Accompagnement des dossiers de remboursement, conventions avec cliniques et laboratoires, aide exceptionnelle en cas de maladie longue.</p>
@@ -492,6 +535,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
         </article>
 
         <article class="fil">
+          <div class="photo"><img src="assets/photos/colonies.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="Parasol en paille planté dans le sable d'une plage, face à la mer." data-ar-alt="مظلة من القش مغروسة في رمل الشاطئ، قبالة البحر."></div>
           <svg viewBox="0 0 32 32" aria-hidden="true"><path class="fil-pulse" d="M6 24l10-16 10 16z" fill="none" stroke="#2FB98A" stroke-width="1.6"/><line x1="4" y1="24" x2="28" y2="24" stroke="#C9A24B" stroke-width="1.6"/></svg>
           <h3 data-ar="المخيمات الصيفية">Colonies de vacances</h3>
           <p data-ar="أماكن للأطفال في المخيمات الصيفية، مع النقل والتأطير. التسجيل يفتح في الربيع.">Places en colonie pour les enfants, transport et encadrement compris. Les inscriptions ouvrent au printemps.</p>
@@ -499,6 +543,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
         </article>
 
         <article class="fil">
+          <div class="photo"><img src="assets/photos/loisirs.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="Bassin de piscine municipale, avec un château d’eau en arrière-plan." data-ar-alt="حوض مسبح بلدي، مع خزان ماء في الخلفية."></div>
           <svg viewBox="0 0 32 32" aria-hidden="true"><circle class="fil-pulse" cx="16" cy="16" r="10" fill="none" stroke="#2FB98A" stroke-width="1.6"/><path d="M16 6c5 4 5 16 0 20-5-4-5-16 0-20z" fill="none" stroke="#C9A24B" stroke-width="1.2"/></svg>
           <h3 data-ar="الترفيه">Loisirs</h3>
           <p data-ar="أثمنة متفاوض عليها في الفنادق والمركبات، ورحلات منظمة، وأنشطة رياضية طوال السنة.">Tarifs négociés dans des hôtels et des complexes, sorties organisées, activités sportives toute l'année.</p>
@@ -506,12 +551,29 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
         </article>
 
         <article class="fil">
+          <div class="photo"><img src="assets/photos/evenements.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="Lanterne en fer forgé suspendue sous des arcades, en lumière douce." data-ar-alt="فانوس من الحديد المطروق معلق تحت أقواس، في ضوء هادئ."></div>
           <svg viewBox="0 0 32 32" aria-hidden="true"><rect class="fil-pulse" x="5" y="8" width="22" height="19" rx="3" fill="none" stroke="#2FB98A" stroke-width="1.6"/><line x1="5" y1="14" x2="27" y2="14" stroke="#C9A24B" stroke-width="1.6"/><line x1="11" y1="5" x2="11" y2="10" stroke="#C9A24B" stroke-width="1.6"/><line x1="21" y1="5" x2="21" y2="10" stroke="#C9A24B" stroke-width="1.6"/></svg>
           <h3 data-ar="الأنشطة">Événements</h3>
           <p data-ar="اللقاء السنوي، والاحتفال بالمتقاعدين، والأيام الرياضية، والمواعيد الثقافية للمقاطعة.">Rencontre annuelle, fête des retraités, journées sportives, rendez-vous culturels de l'arrondissement.</p>
           <p class="who" data-ar="مفتوحة للمنخرطين وعائلاتهم">Ouverts aux adhérents et à leurs familles</p>
         </article>
+
+        <article class="fil">
+          <div class="photo"><img src="assets/photos/scolarite.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="Machine à coudre ancienne à pédale, près d’une fenêtre." data-ar-alt="آلة خياطة قديمة بدواسة، قرب نافذة."></div>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path class="fil-pulse" d="M4 12l12-6 12 6-12 6z" fill="none" stroke="#2FB98A" stroke-width="1.6"/><path d="M9 15v6c0 2 3.5 4 7 4s7-2 7-4v-6" fill="none" stroke="#C9A24B" stroke-width="1.6"/></svg>
+          <h3 data-ar="الدعم المدرسي">Aide à la scolarité</h3>
+          <p data-ar="عند الدخول المدرسي، تودع ملفات الدعم المدرسي طوال شهر شتنبر. الجواب يأتي قبل متم أكتوبر.">À la rentrée, les dossiers d'aide à la scolarité se déposent pendant tout le mois de septembre. La réponse arrive avant la fin octobre.</p>
+          <p class="who" data-ar="مع الشهادة المدرسية للطفل">Avec l'attestation scolaire de l'enfant</p>
+        </article>
       </div>
+    </div>
+  </section>
+
+  <section class="bande-photo bande-metier" aria-labelledby="capMetier">
+    <div class="img" data-src="assets/photos/metier.jpg" role="img" aria-label="Ancien métier à tisser vertical : fils de chaîne tendus par des poids en pierre." data-ar-label="منسج عمودي قديم: خيوط السدى مشدودة بأثقال من الحجر."></div>
+    <div class="cap">
+      <h3 id="capMetier" data-ar="كل خدمة خيط، وكل ملف يودع خيط إضافي.">Chaque service est un fil, chaque dossier déposé en est un de plus.</h3>
+      <p data-ar="منسج عمودي قديم، خيوطه مشدودة بأثقال من الحجر.">Un ancien métier à tisser, ses fils tendus par des poids en pierre.</p>
     </div>
   </section>
 
@@ -545,8 +607,77 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
     </div>
   </section>
 
+  <section id="bureau">
+    <div class="wrap">
+      <div class="rise">
+        <p class="eyebrow" data-ar="المكتب">Le bureau</p>
+        <h2 data-ar="المكتب، خيطا خيطا.">Le bureau, fil par fil.</h2>
+        <p class="lede" data-ar="وراء كل خدمة خيط من المكتب يتتبع ملفك. لا تحتاج إلى معرفة أحد: تعرف إلى أي خيط تتوجه، وما الذي يعالجه، وما الذي يجب أن تحضره.">Derrière chaque service, il y a un fil du bureau qui suit votre dossier. Vous n'avez pas besoin de connaître quelqu'un : vous savez à quel fil vous adresser, ce qu'il traite, et ce qu'il vous faut apporter.</p>
+      </div>
+
+      <div class="bureau stag">
+        <article class="membre">
+          <div class="photo"><img src="assets/photos/bureau-accueil.jpg" loading="lazy" decoding="async" alt="Porte en bois sculptée dans un mur blanc." data-ar-alt="باب خشبي منقوش في جدار أبيض."></div>
+          <div class="txt">
+            <h3 data-ar="الاستقبال">Accueil</h3>
+            <p class="tags" data-ar="الانخراط · الإرشاد · توجيه الطلبات">Adhésion / Information / Orientation</p>
+            <p data-ar="كل موظف عامل في مقاطعة عين الشق يمكنه الانخراط. الاقتطاع يظهر في ورقة الأداء؛ وإن لم تجده، اتصل بالمكتب برقم تأجيرك، الجواب يأتي في نفس اليوم. ثم يوجهك الاستقبال إلى الخيط المناسب.">Tout fonctionnaire en poste à l'arrondissement Ain Chock peut adhérer. La retenue apparaît sur votre bulletin de paie ; sinon, appelez le bureau avec votre numéro de matricule, la réponse arrive le jour même. L'accueil vous oriente ensuite vers le bon fil.</p>
+          </div>
+        </article>
+        <article class="membre">
+          <div class="photo"><img src="assets/photos/bureau-sante.jpg" loading="lazy" decoding="async" alt="Cour avec une fontaine et des orangers." data-ar-alt="فناء بنافورة وأشجار برتقال."></div>
+          <div class="txt">
+            <h3 data-ar="خيط الصحة">Fil Santé</h3>
+            <p class="tags" data-ar="التعويضات · الاتفاقيات · المرض الطويل">Remboursements / Conventions / Maladie longue</p>
+            <p data-ar="يرافق المنخرطين وأسرهم المباشرة في ملفات التعويض، ويتابع الاتفاقيات مع العيادات والمختبرات، ويدرس طلبات المساعدة الاستثنائية عند المرض الطويل.">Accompagne les adhérents et leur famille directe dans leurs dossiers de remboursement, suit les conventions avec les cliniques et les laboratoires, et instruit les demandes d'aide exceptionnelle en cas de maladie longue.</p>
+          </div>
+        </article>
+        <article class="membre">
+          <div class="photo"><img src="assets/photos/bureau-colonies.jpg" loading="lazy" decoding="async" alt="Écorce d'un tronc de palmier, vue de près." data-ar-alt="لحاء جذع نخلة عن قرب."></div>
+          <div class="txt">
+            <h3 data-ar="خيط المخيمات">Fil Colonies</h3>
+            <p class="tags" data-ar="الأطفال من 7 إلى 15 سنة · الصيف">Enfants de 7 à 15 ans / Été</p>
+            <p data-ar="ينظم كل صيف رحلات المخيمات الصيفية لأبناء المنخرطين، مع النقل والتأطير. التسجيل في مارس وأبريل، والأسر التي لم يسبق لها الاستفادة تمر أولا.">Organise chaque été les départs en colonie pour les enfants des adhérents, transport et encadrement compris. Inscriptions en mars et avril ; les familles qui n'ont jamais bénéficié passent en premier.</p>
+          </div>
+        </article>
+        <article class="membre">
+          <div class="photo"><img src="assets/photos/bureau-loisirs.jpg" loading="lazy" decoding="async" alt="Forêt de conifères dans une brume épaisse." data-ar-alt="غابة صنوبريات في ضباب كثيف."></div>
+          <div class="txt">
+            <h3 data-ar="خيط الترفيه">Fil Loisirs</h3>
+            <p class="tags" data-ar="الفنادق · الرحلات · الرياضة">Hôtels / Sorties / Sport</p>
+            <p data-ar="يتفاوض على أثمنة في الفنادق والمركبات، وينظم رحلات، ويقترح أنشطة رياضية طوال السنة. يكفي تقديم بطاقة المنخرط الجارية.">Négocie des tarifs dans des hôtels et des complexes, organise des sorties et propose des activités sportives toute l'année. Il suffit de présenter la carte d'adhérent à jour.</p>
+          </div>
+        </article>
+        <article class="membre">
+          <div class="photo"><img src="assets/photos/bureau-evenements.jpg" loading="lazy" decoding="async" alt="Tapis tissés aux motifs colorés, exposés dans une boutique." data-ar-alt="زرابي منسوجة بزخارف ملونة معروضة في متجر."></div>
+          <div class="txt">
+            <h3 data-ar="خيط الأنشطة">Fil Événements</h3>
+            <p class="tags" data-ar="اللقاء السنوي · المتقاعدون">Rencontre annuelle / Retraités</p>
+            <p data-ar="يحضر اللقاء السنوي في دجنبر، وتكريم المتقاعدين، والأيام الرياضية، والمواعيد الثقافية للمقاطعة، المفتوحة للمنخرطين وعائلاتهم.">Prépare la rencontre annuelle de décembre, l'hommage aux retraités, les journées sportives et les rendez-vous culturels de l'arrondissement, ouverts aux adhérents et à leurs familles.</p>
+          </div>
+        </article>
+        <article class="membre">
+          <div class="photo"><img src="assets/photos/bureau-scolarite.jpg" loading="lazy" decoding="async" alt="Rayonnages d'une bibliothèque." data-ar-alt="رفوف مكتبة."></div>
+          <div class="txt">
+            <h3 data-ar="خيط الدعم المدرسي">Fil Scolarité</h3>
+            <p class="tags" data-ar="الدخول المدرسي · شتنبر · الجواب في أكتوبر">Rentrée / Septembre / Réponse en octobre</p>
+            <p data-ar="يستقبل طوال شهر شتنبر ملفات الدعم المدرسي، مع الشهادة المدرسية. إن نقصت وثيقة، يتصل بك المكتب لإتمامها بدل أن يبقى الملف معلقا.">Reçoit pendant tout le mois de septembre les dossiers d'aide à la scolarité, avec l'attestation scolaire. S'il manque un document, le bureau vous rappelle pour le compléter, plutôt que de laisser le dossier en attente.</p>
+          </div>
+        </article>
+        <article class="membre">
+          <div class="photo"><img src="assets/photos/bureau-suivi.jpg" loading="lazy" decoding="async" alt="Bobines de fil rangées sur des étagères." data-ar-alt="بكرات خيط مرتبة على رفوف."></div>
+          <div class="txt">
+            <h3 data-ar="تتبع الملفات">Suivi des dossiers</h3>
+            <p class="tags" data-ar="خمسة أيام · رفض معلل · إيداع ثان">Cinq jours / Refus expliqué / Second dépôt</p>
+            <p data-ar="يحرص على ألا يضيع أي طلب: جواب أول داخل خمسة أيام عمل. إذا رفض ملف، يقال لك السبب وما ينقص، وأغلب الملفات المرفوضة تمر في الإيداع الثاني.">Veille à ce qu'aucune demande ne se perde : première réponse sous cinq jours ouvrables. Si un dossier est refusé, on vous dit pourquoi et ce qui manque ; la plupart passent au deuxième dépôt.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section class="bande-photo" aria-labelledby="capTitre">
-    <div class="img" role="img" aria-label="Groupe d'enfants et d'encadrants au départ d'une colonie de vacances"></div>
+    <div class="img" data-src="assets/colonie.jpg" role="img" aria-label="Groupe d'enfants et d'encadrants au départ d'une colonie de vacances" data-ar-label="مجموعة أطفال ومؤطرين عند انطلاق مخيم صيفي"></div>
     <div class="cap">
       <h3 id="capTitre" data-ar="انطلاق مخيم صيفي، مقاطعة عين الشق.">Un départ en colonie, arrondissement Ain Chock.</h3>
       <p data-ar="الصورة مموهة عمدا لحماية وجوه الأطفال.">Image volontairement floutée pour protéger les visages des enfants.</p>
@@ -629,6 +760,52 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
           <span class="tag" data-ar="الأنشطة">Événement</span>
         </article>
       </div>
+    </div>
+  </section>
+
+  <section id="engagements">
+    <div class="wrap">
+      <div class="rise">
+        <p class="eyebrow" data-ar="التزاماتنا">Nos engagements</p>
+        <h2 data-ar="ما لا يتغير.">Ce qui ne change pas.</h2>
+      </div>
+
+      <div class="valeurs stag">
+        <article class="valeur">
+          <img src="assets/dessins/maillons.svg" alt="" width="96" height="72" loading="lazy">
+          <h3 data-ar="الشفافية">Transparence</h3>
+          <p data-ar="شروط كل خدمة مكتوبة، والملف الكامل يمر. لا ترتيب أفضلية ولا قائمة انتظار خفية.">Les conditions de chaque service sont écrites, et un dossier complet passe. Aucun ordre de priorité caché, aucune liste d'attente secrète.</p>
+        </article>
+        <article class="valeur">
+          <img src="assets/dessins/bobine.svg" alt="" width="96" height="72" loading="lazy">
+          <h3 data-ar="المساواة في الولوج">Égalité d'accès</h3>
+          <p data-ar="كل خدمة مفتوحة لكل منخرط، دون أن تعرف أحدا في المكتب. الأسر التي لم يسبق لها الاستفادة تمر أولا.">Chaque service est ouvert à tout adhérent, sans connaître personne au bureau. Les familles qui n'ont jamais bénéficié passent en premier.</p>
+        </article>
+        <article class="valeur">
+          <img src="assets/dessins/rouet.svg" alt="" width="96" height="72" loading="lazy">
+          <h3 data-ar="السرعة">Rapidité</h3>
+          <p data-ar="جواب أول داخل خمسة أيام عمل. إن نقصت وثيقة، المكتب هو من يتصل بك.">Une première réponse sous cinq jours ouvrables. S'il manque une pièce à votre dossier, c'est le bureau qui vous rappelle.</p>
+        </article>
+      </div>
+
+      <ul class="principes rise">
+        <li>
+          <h3 data-ar="لا امتيازات">Aucun passe-droit</h3>
+          <p data-ar="لا حاجة لمعرفة أحد في المكتب. الشروط هي نفسها للجميع.">Pas besoin de connaître quelqu'un au bureau. Les conditions sont les mêmes pour tous.</p>
+        </li>
+        <li>
+          <h3 data-ar="آجال محترمة">Des délais tenus</h3>
+          <p data-ar="أما الأداء، فالمكتب يخبرك بتاريخه عند إيداع ملفك.">Pour le versement, le bureau vous donne la date au moment du dépôt de votre dossier.</p>
+        </li>
+        <li>
+          <h3 data-ar="رفض معلل">Un refus expliqué</h3>
+          <p data-ar="إذا رفض ملف، يقال لك السبب وما ينقص، دون أن تدفع شيئا.">Si un dossier est refusé, on vous dit pourquoi et ce qui manque, sans rien payer.</p>
+        </li>
+        <li>
+          <h3 data-ar="نموذج واحد">Un seul formulaire</h3>
+          <p data-ar="نموذج واحد لكل الخدمات، تملؤه في دقيقة. ولا يخزن شيء على هذه الصفحة.">Un seul formulaire pour tous les services, une minute à remplir. Rien n'est stocké sur cette page.</p>
+        </li>
+      </ul>
     </div>
   </section>
 
@@ -731,6 +908,25 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
     <p class="mission" data-ar="النهوض بالخدمات الإجتماعية لفائدة موظفات و موظفي مقاطعة عين الشق.">Promouvoir les services sociaux au profit des employées et des employés de l'arrondissement Ain Chock.</p>
     <p data-ar="جمعية الأعمال الإجتماعية لموظفي مقاطعة عين الشق، الدار البيضاء.">Association des œuvres sociales des fonctionnaires de l'arrondissement Ain Chock, Casablanca.</p>
     <p data-ar="الصفحة قيد الإعداد، الاتصالات والتواريخ تبقى للتأكيد مع المكتب.">Page en préparation, les coordonnées et les dates restent à confirmer avec le bureau.</p>
+    <details class="credits">
+      <summary data-ar="مصادر الصور">Crédits des photos</summary>
+      <p data-ar="صور من الملك العام أو برخصة CC0، محولة إلى اللون البني الدافئ.">Photos du domaine public ou sous licence CC0, virées au sépia pour la page.</p>
+      <ul lang="en">
+        <li><a href="https://commons.wikimedia.org/wiki/File:Pharmacy_Jar_MET_sf46-85-10s2.jpg">Pharmacy Jar</a>, The Metropolitan Museum of Art, CC0</li>
+        <li><a href="https://www.rawpixel.com/image/6028610/photo-image-public-domain-waves-nature">Beach umbrella made hay</a>, rawpixel, CC0</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Alpena,_SD,_swimming_pool_and_water_tower_from_N_2.jpg">Alpena swimming pool and water tower</a>, Ammodramus, CC0</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Lantern_in_cloister_of_Monastery_San_Hieronimo,_Granada,_Andalusia,_Spain.jpg">Lantern in cloister, Granada</a>, Jebulon, CC0</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Sewing_machine_in_Guingamp.jpg">Sewing machine in Guingamp</a>, Syced, CC0</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Ancient_Greece_Weaving_Loom_%26_Weights_(27965109953).jpg">Weaving loom and weights</a>, Gary Todd, CC0</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Wooden_door_08.jpg">Wooden door</a>, Shams948, CC0</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Orange_trees_courtyard_fountain_cathedral_Puerta_del_Perdon_Seville_Spain.jpg">Orange trees courtyard fountain, Seville</a>, Jebulon, CC0</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:A_close_up_shot_of_a_palm_tree_trunk_pattern_hd.jpg">Palm tree trunk</a>, John Harvey, domaine public</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Foggy_forest_-_Rinderschinken,_St._Jakob_in_Defereggen,_Tyrol.jpg">Foggy forest, Tyrol</a>, Ted Moravec, CC0</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Giant_traditional_copper_pot_and_colorful_carpets_in_a_Fes_shop..jpg">Copper pot and carpets in a Fes shop</a>, AdilElouarti, CC0</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:International_books_at_Kent_Library.jpg">Books at Kent Library</a>, Roc0ast3r, CC0</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Colorful_thread_spools_(Unsplash).jpg">Thread spools</a>, Annie Spratt, CC0</li>
+      </ul>
+    </details>
   </div>
 </footer>
 
@@ -744,6 +940,11 @@ root.classList.add('js');
 var langBtns = document.querySelectorAll('.lang button');
 var swap = document.querySelectorAll('[data-ar]');
 swap.forEach(function(el){ if(!el.hasAttribute('data-fr')) el.setAttribute('data-fr', el.textContent); });
+/* les descriptions des images basculent aussi */
+var altSwap = document.querySelectorAll('img[data-ar-alt]');
+altSwap.forEach(function(el){ el.setAttribute('data-fr-alt', el.alt); });
+var labelSwap = document.querySelectorAll('[data-ar-label]');
+labelSwap.forEach(function(el){ el.setAttribute('data-fr-label', el.getAttribute('aria-label')); });
 
 var arCssCharge = false;
 function chargerPolicesArabes(){
@@ -770,6 +971,8 @@ function setLang(l){
       el.textContent = v;
     }
   });
+  altSwap.forEach(function(el){ el.alt = ar ? el.getAttribute('data-ar-alt') : el.getAttribute('data-fr-alt'); });
+  labelSwap.forEach(function(el){ el.setAttribute('aria-label', ar ? el.getAttribute('data-ar-label') : el.getAttribute('data-fr-label')); });
   langBtns.forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.lang === l)); });
   splitAll();
   try{ localStorage.setItem('aos-lang', l); }catch(e){}
@@ -974,9 +1177,10 @@ var tpath = document.getElementById('tpath');
 var TL = tpath.getTotalLength();
 tpath.style.setProperty('--tl', TL);
 var knots = [];
-['constat','services','etapes','fil','saison','questions','demande'].forEach(function(id, n){
+var sectionsFil = ['constat','services','etapes','bureau','fil','saison','engagements','questions','demande'];
+sectionsFil.forEach(function(id, n){
   var c = document.createElementNS(NS, 'circle');
-  var y = 90 + n * (830 / 6);
+  var y = 90 + n * (830 / (sectionsFil.length - 1));
   var pt = tpath.getPointAtLength(TL * (y / 1000));
   c.setAttribute('cx', pt.x.toFixed(1)); c.setAttribute('cy', y); c.setAttribute('r', 3.4);
   tpath.parentNode.appendChild(c);
@@ -1012,17 +1216,16 @@ var sectIO = new IntersectionObserver(function(es){
 }, {rootMargin:'-40% 0px -40% 0px'});
 knots.forEach(function(n){ var s = document.getElementById(n.id); if(s) sectIO.observe(s); });
 
-/* ---------------- l'image de la bande, seulement quand on s'en approche ---------------- */
-var bandeImg = document.querySelector('.bande-photo .img');
-if(bandeImg){
-  var poserImage = function(){ bandeImg.style.backgroundImage = 'url("assets/colonie.jpg")'; };
+/* ---------------- l'image de chaque bande, seulement quand on s'en approche ---------------- */
+document.querySelectorAll('.bande-photo .img[data-src]').forEach(function(bandeImg){
+  var poserImage = function(){ bandeImg.style.backgroundImage = 'url("' + bandeImg.getAttribute('data-src') + '")'; };
   if('IntersectionObserver' in window){
     var ioImg = new IntersectionObserver(function(es){
       if(es[0].isIntersecting){ poserImage(); ioImg.disconnect(); }
     }, {rootMargin:'800px 0px'});
     ioImg.observe(bandeImg);
   } else { poserImage(); }
-}
+});
 
 /* ---------------- poussières ---------------- */
 var motes = document.querySelector('.motes');
